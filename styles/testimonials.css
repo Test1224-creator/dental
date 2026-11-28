@@ -1,0 +1,375 @@
+/* ---------- Testimonials: compact spotlight ---------- */
+.ts {
+  --ink: #233540;
+  --muted: #6b747a;
+  --green: #2f6b52;
+  --mint: #e9f6ef;
+  --cream: #faf2df;
+  --gold: #e3a43a;
+  padding: 20px 0 60px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+.ts-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 56px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 96px;
+}
+
+/* ---------- Left column ---------- */
+.ts-eyebrow {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ts-title {
+  margin: 0;
+  font-family: var(--font-jakarta), var(--font-manrope), sans-serif;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.ts-title em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.ts-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 28px;
+}
+
+.ts-score > strong {
+  font-family: var(--font-jakarta), var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.ts-score > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 1px solid #e6e8e7;
+}
+
+.ts-score small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ts-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--gold);
+}
+
+.ts-stars svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ts-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ts-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(35, 53, 64, 0.22);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ts-nav button:hover {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+}
+
+.ts-nav .ts-nav-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.ts-count {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-count i {
+  margin: 0 4px;
+  font-style: normal;
+  color: #b9c0c4;
+}
+
+/* ---------- Spotlight ---------- */
+.ts-stage {
+  position: relative;
+  padding: 28px;
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      ellipse 70% 80% at 100% 0%,
+      rgba(255, 255, 255, 0.8),
+      transparent 60%
+    ),
+    var(--mint);
+}
+
+.ts-card {
+  position: relative;
+  margin: 0;
+  padding: 26px 28px 22px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 44px -30px rgba(35, 53, 64, 0.45);
+  animation: ts-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ts-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ts-mark {
+  position: absolute;
+  top: -6px;
+  right: 22px;
+  font-family: var(--font-jakarta), Georgia, serif;
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mint);
+  pointer-events: none;
+}
+
+.ts-card blockquote {
+  position: relative;
+  min-height: 3.1em;
+  margin: 12px 0 20px;
+  font-family: var(--font-jakarta), var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.ts-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #eff1f0;
+}
+
+.ts-card figcaption img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+}
+
+.ts-card figcaption > span:not(.ts-verified) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ts-card figcaption strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ts-card figcaption span span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ts-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--mint);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* face picker */
+.ts-faces {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ts-face {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.ts-face img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  filter: grayscale(0.6);
+  opacity: 0.7;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ts-face:hover img {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.ts-face.is-active img {
+  filter: none;
+  opacity: 1;
+  transform: scale(0.86);
+}
+
+/* countdown ring around the active face */
+.ts-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ts-ring circle {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 163.4;
+  stroke-dashoffset: 163.4;
+  animation: ts-ring var(--dur, 6000ms) linear forwards;
+}
+
+.ts-face.is-paused .ts-ring circle {
+  animation-play-state: paused;
+}
+
+@keyframes ts-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .ts-inner {
+    padding: 0 48px;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 860px) {
+  .ts {
+    padding: 20px 0 50px;
+  }
+
+  .ts-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 0 22px;
+  }
+
+  .ts-score {
+    margin: 20px 0;
+  }
+
+  .ts-stage {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .ts-card {
+    padding: 20px 18px 18px;
+  }
+
+  .ts-card blockquote {
+    font-size: 16px;
+  }
+
+  .ts-verified {
+    display: none;
+  }
+
+  .ts-faces {
+    gap: 6px;
+  }
+
+  .ts-face {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 400px) {
+  .ts-faces {
+    gap: 4px;
+  }
+
+  .ts-face {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-card {
+    animation: none;
+  }
+
+  .ts-ring circle {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
